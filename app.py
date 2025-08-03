@@ -1,0 +1,24 @@
+from flask import Flask, render_template, request
+import pickle
+
+app = Flask(__name__)  # <-- fix here
+
+# Load the model and vectorizer
+model = pickle.load(open('spam.pkl', 'rb'))
+vectorizer = pickle.load(open('vectorizer.pkl', 'rb'))
+
+@app.route('/')
+def home():
+    return render_template('index.html')
+
+@app.route('/predict', methods=['POST'])
+def predict():
+    message = request.form['message']
+    data = [message]
+    vect = vectorizer.transform(data).toarray()
+    prediction = model.predict(vect)
+    result = "Spam" if prediction[0] == 1 else "Ham"
+    return render_template('index.html', prediction=result)
+
+if __name__ == '__main__':  # <-- fix here
+    app.run(debug=True)

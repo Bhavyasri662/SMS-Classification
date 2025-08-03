@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SMS Detector</title>
+  <!-- ✅ Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white min-h-screen flex items-center justify-center px-4">
+
+  <div class="max-w-2xl w-full bg-gray-800 p-8 rounded-xl shadow-lg">
+    <h1 class="text-4xl font-bold text-center text-blue-400 mb-2">📱 SMS Detector</h1>
+    <p class="text-center text-gray-400 mb-6">
+      AI-powered SMS analysis to detect spam, scams, and unwanted promotional messages.
+    </p>
+
+    <form method="POST" action="/predict" class="space-y-4">
+      <label for="message" class="text-lg font-semibold text-blue-300">Enter SMS Content</label>
+      <textarea name="message" rows="6" class="w-full p-4 rounded bg-gray-700 border border-gray-600 text-white resize-none" placeholder="Paste your SMS message here for analysis..."></textarea>
+      <button type="submit" class="w-full bg-gradient-to-r from-blue-500 to-green-400 hover:from-blue-600 hover:to-green-500 text-white font-bold py-2 rounded-lg transition">
+        ✅ Check SMS
+      </button>
+    </form>
+
+    {% if prediction %}
+      <div class="mt-6 text-center text-xl font-bold">
+        🔍 Prediction: <span class="text-yellow-300">{{ prediction }}</span>
+      </div>
+    {% endif %}
+  </div>
+
+</body>
+</html>
